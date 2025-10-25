@@ -3,78 +3,116 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Student Grading System</title>
+    <title>ZNRF University - Student Grading System</title>
     <script src="https://cdn.tailwindcss.com"></script>
   </head>
-  <body class="bg-gray-100 min-h-screen flex flex-col items-center py-10">
-    <h1 class="text-3xl font-bold mb-6 text-blue-700">
-      🎓 Student Grading System
-    </h1>
 
-    <div class="bg-white shadow-md rounded-2xl p-6 w-full max-w-2xl">
-      <form id="studentForm" class="space-y-4">
+  <body class="bg-gradient-to-br from-blue-100 via-white to-blue-50 min-h-screen flex flex-col items-center">
+    <!-- HEADER -->
+    <header class="w-full bg-blue-800 text-white py-5 shadow-md text-center">
+      <h1 class="text-3xl font-bold tracking-wide">🎓 ZNRF University</h1>
+      <p class="text-sm text-blue-200">Student Grading Management System</p>
+    </header>
+
+    <!-- START PAGE -->
+    <section id="startPage" class="flex flex-col justify-center items-center flex-grow text-center space-y-6 mt-20">
+      <h2 class="text-4xl font-semibold text-gray-800">Welcome to the Grading Portal</h2>
+      <p class="text-gray-600 max-w-xl">
+        Manage, record, and review student grades seamlessly using the ZNRF University grading dashboard.
+      </p>
+      <button
+        id="getStartedBtn"
+        class="bg-blue-700 hover:bg-blue-800 text-white text-lg px-6 py-3 rounded-xl shadow-lg transition"
+      >
+        Get Started
+      </button>
+    </section>
+
+    <!-- ADD STUDENT PAGE -->
+    <section id="addPage" class="hidden w-full max-w-3xl mt-10 bg-white shadow-lg rounded-2xl p-8">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-blue-700">Add Student Record</h2>
+        <button
+          id="goToSearch"
+          class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm shadow-sm"
+        >
+          🔍 Go to Search
+        </button>
+      </div>
+
+      <form id="studentForm" class="space-y-5">
         <div>
-          <label class="block font-semibold">Student Name:</label>
+          <label class="block font-semibold text-gray-700">Student Name:</label>
           <input
             type="text"
             id="studentName"
-            class="w-full border rounded-md p-2"
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-blue-400"
+            placeholder="Enter student full name"
             required
           />
         </div>
 
-        <div id="subjectsContainer" class="space-y-3">
-          <!-- Subjects will be dynamically generated. Current subjects: Computer Fundamentals, Introduction to Machine Learning, Artificial Intelligence, Web Application -->
-        </div>
+        <div id="subjectsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
 
         <button
           type="submit"
-          class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg w-full"
+          class="w-full bg-blue-700 hover:bg-blue-800 text-white py-2 rounded-lg text-lg font-medium shadow-md"
         >
           Save Student Record
         </button>
       </form>
-    </div>
+    </section>
 
-    <div class="mt-10 bg-white shadow-md rounded-2xl p-6 w-full max-w-3xl">
-      <h2 class="text-2xl font-semibold mb-4">📋 Student Records</h2>
-      <!-- Search specific student by name and subject -->
-      <div id="searchArea" class="mb-4">
-        <form id="searchForm" class="flex gap-2 items-end">
-          <div class="flex-1">
-            <label class="block font-semibold">Search Student Name:</label>
-            <input
-              type="text"
-              id="searchStudentName"
-              class="w-full border rounded-md p-2"
-              placeholder="Enter student name"
-            />
-          </div>
-
-          <div>
-            <label class="block font-semibold">Subject:</label>
-            <select
-              id="searchSubject"
-              class="border rounded-md p-2"
-              aria-label="Subject select"
-            ></select>
-          </div>
-
-          <div>
-            <button
-              type="button"
-              id="searchBtn"
-              class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg"
-            >
-              Show Result
-            </button>
-          </div>
-        </form>
-
-        <div id="searchResult" class="mt-3"></div>
+    <!-- SEARCH PAGE -->
+    <section id="searchPage" class="hidden w-full max-w-3xl mt-10 bg-white shadow-lg rounded-2xl p-8">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-blue-700">Search Student Records</h2>
+        <button
+          id="backToAdd"
+          class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm shadow-sm"
+        >
+          ⬅️ Back to Add
+        </button>
       </div>
+
+      <form id="searchForm" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end mb-5">
+        <div>
+          <label class="block font-semibold text-gray-700">Student Name:</label>
+          <input
+            type="text"
+            id="searchStudentName"
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-blue-400"
+            placeholder="Enter student name"
+          />
+        </div>
+
+        <div>
+          <label class="block font-semibold text-gray-700">Subject:</label>
+          <select
+            id="searchSubject"
+            class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-blue-400"
+          ></select>
+        </div>
+
+        <div>
+          <button
+            type="button"
+            id="searchBtn"
+            class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg w-full shadow-sm"
+          >
+            Search
+          </button>
+        </div>
+      </form>
+
+      <div id="searchResult" class="mt-4"></div>
       <div id="recordsContainer" class="overflow-x-auto hidden"></div>
-    </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="mt-10 mb-5 text-gray-500 text-sm">
+      © 2025 ZNRF University | Student Grading Portal
+    </footer>
 
     <script src="script.js"></script>
   </body>
